@@ -1,7 +1,11 @@
 # aos-verify
 
 Workflow reutilizable de AOS: mide el gate (`aos/verify.json`) en el repo del dev y pide a aos-api un recibo firmado.
-El rojo también se firma. Si un PR cambia `aos/verify.json`, se mide con la definición de la rama base.
+El rojo también se firma. Si un PR cambia `aos/verify.json` o `aos/verify.d/`, se mide con la definición de la rama base.
+
+Gate partido: a los `commands` de `aos/verify.json` se suman los de cada `aos/verify.d/<spec>.json` (`{"commands": [...]}`),
+como en `aos verify` local. Sin fragmentos se comporta igual que antes (mismo plan y mismo digest); con solo fragmentos
+mide su unión; un fragmento roto o un comando repetido entre dos fragmentos es rojo.
 
 Un repo de cliente lo invoca con `.github/workflows/aos-verify.yml`:
 
